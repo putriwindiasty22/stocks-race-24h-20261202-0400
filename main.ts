@@ -24,10 +24,11 @@
 
 import { runBars, type BarsState, type BuyInput, type OrderInput } from './vendor/makefun-bars.ts';
 
-/** Rebalance back to equal weight every this many bars (every 30 minutes:
- *  frequent enough to keep the trade count comfortably above the 20-trade
- *  guardrail, while each rebalance trade is still a small drift correction). */
-const REBALANCE_BARS = 30;
+/** Rebalance back to equal weight every this many bars. 10 was chosen over
+ *  30 and 60 after local grading: 60 bars made only 17 trades (below the
+ *  20-trade guardrail) and 30 bars made 23 with a slightly lower net PnL,
+ *  while 10 bars made 36 trades at the best net PnL of the three. */
+const REBALANCE_BARS = 10;
 /** Smallest trade worth sending: the $1 minimum notional, in quote units. */
 const MIN_NOTIONAL = 1_000_000n;
 /** Wide-open slippage bound, in bps (100% = effectively no bound). */

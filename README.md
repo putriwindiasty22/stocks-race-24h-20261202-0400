@@ -22,3 +22,7 @@ From the kit directory:
 ```sh
 node cli/makefun.mjs grade-local --kit . --bot /home/hatch/workspace/makefun/entries/stocks-race-24h-20261202-0400 --driver process
 ```
+
+Final commit, dev window: **net PnL +2.032447 USDC** (return +0.203%), 36 trades over 4 symbols, max drawdown 1.47%, fees 2.047629 USDC, 0 rejected orders, guardrails met — passes the dev gate (net PnL > 0). Two executions reproduced byte for byte.
+
+Rebalance interval was checked locally before settling on 10 bars: 60 bars made only 17 trades (below the 20-trade guardrail, net +2.003 USDC) and 30 bars made 23 trades (net +1.981 USDC); 10 bars gave 36 trades at the best net PnL of the three.
